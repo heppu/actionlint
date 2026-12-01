@@ -6,6 +6,8 @@ on:
 
 jobs:
   binaries:
+    # Releases are made only by the upstream repository. Tags in this fork are only for Go modules
+    if: ${{ github.repository == 'rhysd/actionlint' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -62,6 +64,8 @@ jobs:
           release-notes-url: 'https://github.com/rhysd/actionlint/blob/main/CHANGELOG.md#${{ github.ref_name }}'
           token: ${{ secrets.WINGET_TOKEN }}
   docker:
+    # Releases are made only by the upstream repository. Tags in this fork are only for Go modules
+    if: ${{ github.repository == 'rhysd/actionlint' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6

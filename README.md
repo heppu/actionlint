@@ -1,5 +1,24 @@
 actionlint
 ==========
+> [!NOTE]
+> This is a temporary fork of [rhysd/actionlint](https://github.com/rhysd/actionlint), which has been inactive since
+> April 2026. The `patched` branch carries only the fixes and dependency updates needed to keep it usable until the
+> upstream is maintained again. All of them are also sent to the upstream as pull requests. Many thanks to
+> [@rhysd](https://github.com/rhysd) for creating and maintaining actionlint.
+>
+> The module path is unchanged, so use it with a `replace` directive in your `go.mod`:
+>
+> ```
+> tool github.com/rhysd/actionlint/cmd/actionlint
+>
+> replace github.com/rhysd/actionlint => github.com/heppu/actionlint v1.7.13-heppu.1
+> ```
+>
+> Patches on top of the upstream `main`:
+>
+> - Update `go.yaml.in/yaml/v4` to v4.0.0 ([rhysd/actionlint#783](https://github.com/rhysd/actionlint/pull/783))
+> - Fix CI and update `golang.org/x/net` to v0.62.0, which requires Go 1.26 ([rhysd/actionlint#784](https://github.com/rhysd/actionlint/pull/784))
+
 [![CI Status][ci-badge]][ci]
 [![API Document][apidoc-badge]][apidoc]
 
